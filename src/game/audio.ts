@@ -2,10 +2,23 @@ export class GameAudio {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private noise: AudioBuffer | null = null;
-  muted = false;
+  private music: HTMLAudioElement | null = null;
+  private mutedValue = false;
+
+  get muted() {
+    return this.mutedValue;
+  }
+
+  set muted(value: boolean) {
+    this.mutedValue = value;
+    if (this.music) this.music.muted = value;
+  }
 
   unlock() {
-    const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    this.ensureMusic();
+    const AC =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     if (!this.ctx) {
       this.ctx = new AC();
@@ -19,6 +32,33 @@ export class GameAudio {
       this.noise = buf;
     }
     if (this.ctx.state === "suspended") void this.ctx.resume();
+  }
+
+  playMusic() {
+    this.ensureMusic();
+    if (!this.music || this.muted) return;
+    void this.music.play().catch(() => undefined);
+  }
+
+  pauseMusic() {
+    this.music?.pause();
+  }
+
+  dispose() {
+    this.pauseMusic();
+    this.music?.removeAttribute("src");
+    this.music?.load();
+    this.music = null;
+    if (this.ctx) void this.ctx.close();
+  }
+
+  private ensureMusic() {
+    if (this.music) return;
+    this.music = new Audio(`${import.meta.env.BASE_URL}bgm.wav`);
+    this.music.loop = true;
+    this.music.preload = "auto";
+    this.music.volume = 0.24;
+    this.music.muted = this.muted;
   }
 
   private tone(freq: number, dur: number, type: OscillatorType, gain: number) {

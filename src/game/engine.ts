@@ -268,6 +268,7 @@ class Runner implements RunnerHandle {
     this.resetRun();
     this.phase = "run";
     this.dioramaGroup.visible = false;
+    this.audio.playMusic();
     this.emit(true);
   }
 
@@ -278,6 +279,7 @@ class Runner implements RunnerHandle {
   pause() {
     if (this.phase !== "run") return;
     this.phase = "pause";
+    this.audio.pauseMusic();
     this.emit(true);
   }
 
@@ -285,11 +287,13 @@ class Runner implements RunnerHandle {
     this.unlock();
     if (this.phase !== "pause") return;
     this.phase = "run";
+    this.audio.playMusic();
     this.emit(true);
   }
 
   toStory() {
     this.phase = "story";
+    this.audio.pauseMusic();
     this.clearActors();
     this.lane = 1;
     this.playerX = 0;
@@ -306,6 +310,7 @@ class Runner implements RunnerHandle {
   rewatch() {
     this.unlock();
     this.phase = "finale";
+    this.audio.pauseMusic();
     this.audio.finale();
     this.dioramaGroup.visible = false;
     this.emit(true);
@@ -365,6 +370,7 @@ class Runner implements RunnerHandle {
     geos.forEach((g) => g.dispose());
     mats.forEach((m) => m.dispose());
     this.textures.forEach((t) => t.dispose());
+    this.audio.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
   }
@@ -416,6 +422,7 @@ class Runner implements RunnerHandle {
   private enterFinale() {
     if (this.phase === "finale") return;
     this.phase = "finale";
+    this.audio.pauseMusic();
     this.save.finaleSeen = true;
     if (this.distance > this.save.best) this.save.best = Math.floor(this.distance);
     this.shake = this.reduceMotion ? 0 : 0.28;
@@ -427,6 +434,7 @@ class Runner implements RunnerHandle {
   private die() {
     if (this.phase !== "run") return;
     this.phase = "dead";
+    this.audio.pauseMusic();
     this.vy = 7;
     this.shake = this.reduceMotion ? 0 : 0.55;
     this.audio.die();

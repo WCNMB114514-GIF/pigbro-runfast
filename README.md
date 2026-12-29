@@ -12,6 +12,8 @@
 
 累计卡片和最佳距离保存在当前浏览器中。决战视频位于 `public/battle.mp4`；替换该文件即可使用自己的视频，未提供可播放视频时会显示占位画面。
 
+背景音乐占位文件是 `public/bgm.wav`（当前为静音）。替换为自己的 WAV 音乐即可；跑步开始时循环播放，暂停、结束或静音时会同步停止/静音。
+
 ## GitHub Pages
 
 推送到 `main` 后，`.github/workflows/deploy-pages.yml` 会自动构建并部署。首次部署前，在仓库 **Settings → Pages → Build and deployment** 中将来源设为 **GitHub Actions**；部署完成后，Pages 页面会显示可直接打开游玩的链接。
