@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070b14;
+  --color-surface: #141b2b;
+  --color-fg: #f6f1e6;
+  --color-muted: #9aa3b8;
+  --color-primary: #3ee0c5;
+  --color-accent: #f0b429;
+  --color-danger: #e5484d;
+  --color-border: #2a354c;
+  --font-display: "ZCOOL QingKe HuangYou", "WenQuanYi Zen Hei", "Noto Sans SC", sans-serif;
+  --font-sans: "Noto Sans SC", "WenQuanYi Zen Hei", ui-sans-serif, system-ui, sans-serif;
+  --radius: 1rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .title-shadow {
+    text-shadow: 0 2px 18px rgb(7 11 20 / 0.8);
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .game-root {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (pointer: fine) {
+  .touch-dock,
+  .coarse-only {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .fine-only {
+    display: none;
+  }
+}
