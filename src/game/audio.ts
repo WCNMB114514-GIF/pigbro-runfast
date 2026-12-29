@@ -54,7 +54,7 @@ export class GameAudio {
 
   private ensureMusic() {
     if (this.music) return;
-    this.music = new Audio(`${import.meta.env.BASE_URL}bgm.wav`);
+    this.music = new Audio(`${import.meta.env.BASE_URL}bgm.mp3`);
     this.music.loop = true;
     this.music.preload = "auto";
     this.music.volume = 0.24;
