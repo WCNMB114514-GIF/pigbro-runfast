@@ -17,3 +17,4 @@
 ## GitHub Pages
 
 推送到 `main` 后，`.github/workflows/deploy-pages.yml` 会自动构建并部署。首次部署前，在仓库 **Settings → Pages → Build and deployment** 中将来源设为 **GitHub Actions**；部署完成后，Pages 页面会显示可直接打开游玩的链接。
+https://wcnmb114514-gif.github.io/pigbro-runfast/
